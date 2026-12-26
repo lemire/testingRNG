@@ -1,6 +1,7 @@
 #include "mitchellmoore.h"
 #include "xorshift1024star.h"
 
+#include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -68,6 +69,32 @@ int main(void) {
       if (got != want) {
         printf("mitchellmoore mismatch at seed=%llu step=%zu\n",
                (unsigned long long)seeds[si], i);
+        return 1;
+      }
+    }
+  }
+
+  /* Verify exact parity across unsigned int wraparound of all four counters
+   * (a wraps at UINT_MAX->0, followed by b, c, d, and re-entry into fast path
+   * after raw_a > 250). */
+  for (size_t si = 0; si < nseeds; si++) {
+    const unsigned int k = UINT_MAX - 500U;
+    mitchellmoore_seed(seeds[si]);
+    ref_mitchellmoore_seed(seeds[si]);
+    ref_mm_a = 250U + k;
+    ref_mm_b = 200U + k;
+    ref_mm_c = 103U + k;
+    ref_mm_d = 50U + k;
+    mitchellmoore_a = ref_mm_a;
+    mitchellmoore_idx = ref_mm_a % 250U;
+    for (size_t i = 0; i < 2000; i++) {
+      uint32_t got = mitchellmoore();
+      uint32_t want = ref_mitchellmoore();
+      if (got != want) {
+        printf("mitchellmoore wrap mismatch at seed=%llu offset=%zu "
+               "(ref_a=%u ref_b=%u ref_c=%u ref_d=%u): got=%u want=%u\n",
+               (unsigned long long)seeds[si], i, ref_mm_a, ref_mm_b, ref_mm_c,
+               ref_mm_d, got, want);
         return 1;
       }
     }

@@ -19,7 +19,8 @@
 #define U 50U
 
 static uint32_t mitchellmoore_sequence[R];
-static unsigned int mitchellmoore_a = 0;
+static unsigned int mitchellmoore_a = R;
+static unsigned int mitchellmoore_idx = 0;
 
 static inline void mitchellmoore_seed(uint64_t seed) {
   unsigned int i;
@@ -34,13 +35,23 @@ static inline void mitchellmoore_seed(uint64_t seed) {
 }
 
 static inline uint32_t mitchellmoore(void) {
-  unsigned int a = mitchellmoore_a + 1U;
-  if (a >= R)
-    a = 0;
-  mitchellmoore_a = a;
-  const unsigned int b = (a < R - S) ? (a + S) : (a - (R - S));
-  const unsigned int c = (a < R - T) ? (a + T) : (a - (R - T));
-  const unsigned int d = (a < R - U) ? (a + U) : (a - (R - U));
+  unsigned int raw_a = ++mitchellmoore_a;
+  unsigned int a, b, c, d;
+  if (raw_a > R) {
+    a = mitchellmoore_idx + 1U;
+    if (a >= R)
+      a = 0;
+    mitchellmoore_idx = a;
+    b = (a < R - S) ? (a + S) : (a - (R - S));
+    c = (a < R - T) ? (a + T) : (a - (R - T));
+    d = (a < R - U) ? (a + U) : (a - (R - U));
+  } else {
+    a = raw_a % R;
+    mitchellmoore_idx = a;
+    b = (raw_a - (R - S)) % R;
+    c = (raw_a - (R - T)) % R;
+    d = (raw_a - (R - U)) % R;
+  }
   return mitchellmoore_sequence[a] +=
          mitchellmoore_sequence[b] +=
          mitchellmoore_sequence[c] +=
