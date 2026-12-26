@@ -18,3 +18,13 @@ endif()
 target_compile_options(v8equiv PRIVATE -O3 -Wall -Wextra -Wshadow)
 
 add_test(NAME v8equiv COMMAND v8equiv)
+
+add_executable(wrap_equiv src/wrap_equiv.c)
+target_include_directories(wrap_equiv PRIVATE ${PROJECT_SOURCE_DIR}/source)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
+  if(COMPILER_SUPPORTS_MARCH_NATIVE)
+    target_compile_options(wrap_equiv PRIVATE -march=native)
+  endif()
+endif()
+target_compile_options(wrap_equiv PRIVATE -O3 -Wall -Wextra -Wshadow)
+add_test(NAME wrap_equiv COMMAND wrap_equiv)
