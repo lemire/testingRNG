@@ -40,6 +40,7 @@ set(ENTROPY_TESTS
   testxorshift-k5
   testw1rand
   testsirius64
+  testra64
 )
 
 # AES-based tests only on x86

@@ -43,6 +43,7 @@ set(PRACTRAND_TESTS
   testwyrand
   testw1rand
   testsirius64
+  testra64
 )
 
 # AES-based tests only on x86

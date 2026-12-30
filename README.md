@@ -152,6 +152,7 @@ bash ./build/entropy/runtests.sh
 - wyhash64 is wyhash hashing function adapted as a random number generator.
 - wyrand and w1rand are random number generators based on the MUM hashing function, with w1rand being a slight modification.
 - sirius64 is a 64-bit state, 64-bit output generator by Matteo Zapparoli: a golden-ratio Weyl sequence (as in splitmix64) with a multiply-xorshift-rotate output function. See [issue 30](https://github.com/lemire/testingRNG/issues/30).
+- ra64 is a 256-bit register-resident 64-bit PRNG (zero-multiply ARX transition and output mixer, provable period >= 2^64 via an odd-Weyl counter, plus a bijective 2D `(key, addr)` initializer) by Hamas A. Rahman ([ra_prng](https://github.com/hamzy-hams/ra_prng), [DOI 10.5281/zenodo.25732780](https://doi.org/10.5281/zenodo.25732780)).
 - jenkinssmall is Bob Jenkins' small PRNG.
 - CG64, CG128, and CG128_64 are counter-based generators producing 64-bit, 128-bit, and 128-bit outputs respectively.
 
