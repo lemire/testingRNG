@@ -28,6 +28,7 @@
 #include "wyrand.h"
 #include "w1rand.h"
 #include "sirius64.h"
+#include "ra64.h"
 #include "trivium32.h"
 #include "trivium64.h"
 #include "CG128.h"
@@ -79,6 +80,7 @@ gen64_entry generators64[] = {
     {wyrand, "wyrand"},
     {w1rand, "w1rand"},
     {sirius64, "sirius64"},
+    {ra64, "ra64"},
     {jenkinssmall, "jenkinssmall"},
     {CG64, "CG64"},
 };
